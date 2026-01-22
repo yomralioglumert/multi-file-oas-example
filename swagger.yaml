@@ -1,0 +1,36 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Swagger Petstore & Shop API
+  license:
+    name: MIT
+servers:
+  - url: http://petstore.swagger.io/v1
+tags:
+  - name: pet
+    description: Pet ile ilgili işlemler
+  - name: shop
+    description: Shop ile ilgili işlemler
+paths:
+  # Pet endpoints
+  /pets:
+    $ref: './paths/pet.yml#/pets'
+  /pets/{petId}:
+    $ref: './paths/pet.yml#/pet'
+  # Shop endpoints
+  /shops:
+    $ref: './paths/shop.yml#/shops'
+  /shops/{shopId}:
+    $ref: './paths/shop.yml#/shop'
+components:
+  schemas:
+    Pet:
+      $ref: './components/components.yml#/Pet'
+    Pets:
+      $ref: './components/components.yml#/Pets'
+    Shop:
+      $ref: './components/components.yml#/Shop'
+    Shops:
+      $ref: './components/components.yml#/Shops'
+    Error:
+      $ref: './components/components.yml#/Error'

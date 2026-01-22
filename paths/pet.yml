@@ -1,0 +1,136 @@
+# Pet endpoints - tüm Pet ile ilgili CRUD operasyonları
+pets:
+  get:
+    summary: List all pets
+    operationId: listPets
+    tags:
+      - pet
+    parameters:
+      - name: limit
+        in: query
+        description: How many items to return at one time (max 100)
+        required: false
+        schema:
+          type: integer
+          format: int32
+    responses:
+      '200':
+        description: A paged array of pets
+        headers:
+          x-next:
+            description: A link to the next page of responses
+            schema:
+              type: string
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Pets"
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"
+  post:
+    summary: Create a pet
+    operationId: createPet
+    tags:
+      - pet
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../swagger.yaml#/components/schemas/Pet"
+    responses:
+      '201':
+        description: Pet created successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Pet"
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"
+
+pet:
+  get:
+    summary: Get a specific pet
+    operationId: getPetById
+    tags:
+      - pet
+    parameters:
+      - name: petId
+        in: path
+        required: true
+        description: The id of the pet to retrieve
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Expected response to a valid request
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Pet"
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"
+  put:
+    summary: Update a pet
+    operationId: updatePet
+    tags:
+      - pet
+    parameters:
+      - name: petId
+        in: path
+        required: true
+        description: The id of the pet to update
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../swagger.yaml#/components/schemas/Pet"
+    responses:
+      '200':
+        description: Pet updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Pet"
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"
+  delete:
+    summary: Delete a pet
+    operationId: deletePet
+    tags:
+      - pet
+    parameters:
+      - name: petId
+        in: path
+        required: true
+        description: The id of the pet to delete
+        schema:
+          type: string
+    responses:
+      '204':
+        description: Pet deleted successfully
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"

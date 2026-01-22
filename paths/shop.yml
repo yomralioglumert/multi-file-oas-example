@@ -1,0 +1,136 @@
+# Shop endpoints - tüm Shop ile ilgili CRUD operasyonları
+shops:
+  get:
+    summary: List all shops
+    operationId: listShops
+    tags:
+      - shop
+    parameters:
+      - name: limit
+        in: query
+        description: How many items to return at one time (max 100)
+        required: false
+        schema:
+          type: integer
+          format: int32
+    responses:
+      '200':
+        description: A paged array of shops
+        headers:
+          x-next:
+            description: A link to the next page of responses
+            schema:
+              type: string
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Shops"
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"
+  post:
+    summary: Create a shop
+    operationId: createShop
+    tags:
+      - shop
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../swagger.yaml#/components/schemas/Shop"
+    responses:
+      '201':
+        description: Shop created successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Shop"
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"
+
+shop:
+  get:
+    summary: Get a specific shop
+    operationId: getShopById
+    tags:
+      - shop
+    parameters:
+      - name: shopId
+        in: path
+        required: true
+        description: The id of the shop to retrieve
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Expected response to a valid request
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Shop"
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"
+  put:
+    summary: Update a shop
+    operationId: updateShop
+    tags:
+      - shop
+    parameters:
+      - name: shopId
+        in: path
+        required: true
+        description: The id of the shop to update
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../swagger.yaml#/components/schemas/Shop"
+    responses:
+      '200':
+        description: Shop updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Shop"
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"
+  delete:
+    summary: Delete a shop
+    operationId: deleteShop
+    tags:
+      - shop
+    parameters:
+      - name: shopId
+        in: path
+        required: true
+        description: The id of the shop to delete
+        schema:
+          type: string
+    responses:
+      '204':
+        description: Shop deleted successfully
+      default:
+        description: unexpected error
+        content:
+          application/json:
+            schema:
+              $ref: "../swagger.yaml#/components/schemas/Error"

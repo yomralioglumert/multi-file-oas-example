@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo><!-- setting GenerateAssemblyInfo to false causes this bug https://github.com/dotnet/project-system/issues/3934 -->
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Park.ApiBase</AssemblyName>
+    <PackageId>Park.ApiBase</PackageId>
+    <OutputType>Library</OutputType>
+    <Authors>OpenAPI</Authors>
+    <Company>OpenAPI</Company>
+    <AssemblyTitle>OpenAPI Library</AssemblyTitle>
+    <Description>A library generated from a OpenAPI doc</Description>
+    <Copyright>No Copyright</Copyright>
+    <RootNamespace>Park.ApiBase</RootNamespace>
+    <Version>27.1</Version>
+    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\Park.ApiBase.xml</DocumentationFile>
+    <RepositoryUrl>https://github.com/GIT_USER_ID/GIT_REPO_ID.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>Minor update</PackageReleaseNotes>
+    <Nullable>annotations</Nullable>
+    <NoWarn>1591</NoWarn>
+  </PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="FastEndpoints" Version="5.24"/>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="System"/>
+		<Using Include="FastEndpoints"/>
+	</ItemGroup>
+
+
+</Project>

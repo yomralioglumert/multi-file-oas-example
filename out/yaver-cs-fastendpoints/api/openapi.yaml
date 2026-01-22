@@ -1,0 +1,345 @@
+openapi: 3.0.0
+info:
+  license:
+    name: MIT
+  title: Swagger Petstore & Shop API
+  version: 1.0.0
+servers:
+- url: http://petstore.swagger.io/v1
+tags:
+- description: Pet ile ilgili işlemler
+  name: pet
+- description: Shop ile ilgili işlemler
+  name: shop
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+      - description: How many items to return at one time (max 100)
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int32
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pets'
+          description: A paged array of pets
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: List all pets
+      tags:
+      - pet
+    post:
+      operationId: createPet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pet_1'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet_1'
+          description: Pet created successfully
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: Create a pet
+      tags:
+      - pet
+  /pets/{petId}:
+    delete:
+      operationId: deletePet
+      parameters:
+      - description: The id of the pet to delete
+        in: path
+        name: petId
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: Pet deleted successfully
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: Delete a pet
+      tags:
+      - pet
+    get:
+      operationId: getPetById
+      parameters:
+      - description: The id of the pet to retrieve
+        in: path
+        name: petId
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet_1'
+          description: Expected response to a valid request
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: Get a specific pet
+      tags:
+      - pet
+    put:
+      operationId: updatePet
+      parameters:
+      - description: The id of the pet to update
+        in: path
+        name: petId
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pet_1'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet_1'
+          description: Pet updated successfully
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: Update a pet
+      tags:
+      - pet
+  /shops:
+    get:
+      operationId: listShops
+      parameters:
+      - description: How many items to return at one time (max 100)
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int32
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shops'
+          description: A paged array of shops
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: List all shops
+      tags:
+      - shop
+    post:
+      operationId: createShop
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Shop_1'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shop_1'
+          description: Shop created successfully
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: Create a shop
+      tags:
+      - shop
+  /shops/{shopId}:
+    delete:
+      operationId: deleteShop
+      parameters:
+      - description: The id of the shop to delete
+        in: path
+        name: shopId
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: Shop deleted successfully
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: Delete a shop
+      tags:
+      - shop
+    get:
+      operationId: getShopById
+      parameters:
+      - description: The id of the shop to retrieve
+        in: path
+        name: shopId
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shop_1'
+          description: Expected response to a valid request
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: Get a specific shop
+      tags:
+      - shop
+    put:
+      operationId: updateShop
+      parameters:
+      - description: The id of the shop to update
+        in: path
+        name: shopId
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Shop_1'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shop_1'
+          description: Shop updated successfully
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: unexpected error
+      summary: Update a shop
+      tags:
+      - shop
+components:
+  schemas:
+    Pet:
+      example:
+        name: name
+        id: 0
+        tag: tag
+      properties:
+        id:
+          format: int64
+          type: integer
+        name:
+          type: string
+        tag:
+          type: string
+      required:
+      - id
+      - name
+      type: object
+    Pets:
+      items:
+        $ref: '#/components/schemas/Pet'
+      type: array
+    Shop:
+      example:
+        address: address
+        name: name
+        description: description
+        id: 0
+      properties:
+        id:
+          format: int64
+          type: integer
+        name:
+          type: string
+        address:
+          type: string
+        description:
+          type: string
+      required:
+      - id
+      - name
+      type: object
+    Shops:
+      items:
+        $ref: '#/components/schemas/Shop'
+      type: array
+    Error:
+      properties:
+        code:
+          format: int32
+          type: integer
+        message:
+          type: string
+      required:
+      - code
+      - message
+      type: object
+    Pet_1:
+      $ref: '#/components/schemas/Pet'
+    Shop_1:
+      $ref: '#/components/schemas/Shop'
+

@@ -1,0 +1,9 @@
+.openapi-generator-ignore
+README.md
+api/openapi.yaml
+src/Park.ApiBase/EndpointBase/PetApi.cs
+src/Park.ApiBase/EndpointBase/ShopApi.cs
+src/Park.ApiBase/Model/Error.cs
+src/Park.ApiBase/Model/Pet.cs
+src/Park.ApiBase/Model/Shop.cs
+src/Park.ApiBase/Park.ApiBase.csproj
